@@ -1,21 +1,21 @@
 import { useState } from "react";
 
 export default function Hotel() {
-  // Estados para guardar los valores que escribe el usuario
+  // Usuario
   const [huespedes, setHuespedes] = useState(1);
   const [dias, setDias] = useState(1);
 
-  // Tarifas según el enunciado
+  // Tarifas
   const tarifaIndividual = 2500;
   const tarifaDoble = 4600;
   const tarifaFamiliar = 5200;
 
-  // Función que hace todos los cálculos
+  // Cálculos
   function calcular() {
     let tarifa = 0;
     let descuento = 0;
 
-    // Elegimos la tarifa correcta según el número de huéspedes
+    // Elegimos Tarifa
     if (huespedes === 1) {
       tarifa = tarifaIndividual;
       descuento = 0.05; // 5%
@@ -36,7 +36,7 @@ export default function Hotel() {
     // Total con IVA
     const totalConIva = subtotal + iva;
 
-    // Descuento aplicado SOBRE el total con IVA (como dice el enunciado)
+    // Descuento aplicado SOBRE el total con IVA
     const montoDescuento = totalConIva * descuento;
 
     // Total final
@@ -63,7 +63,6 @@ export default function Hotel() {
         Número de huéspedes:
         <input
           type="number"
-          value={huespedes}
           min="1"
           onChange={(e) => setHuespedes(Number(e.target.value))}
         />
@@ -74,7 +73,6 @@ export default function Hotel() {
         Días de estadía:
         <input
           type="number"
-          value={dias}
           min="1"
           onChange={(e) => setDias(Number(e.target.value))}
         />
